@@ -4,7 +4,7 @@
 
 SubscriptionGuard is an AI subscription manager that autonomously detects, negotiates, and cancels subscriptions. It scans the user's Gmail for subscription emails, uses LLM to extract subscription details, drafts negotiation emails for price increases, and guides users through cancellation flows.
 
-**Current status:** Scaffolded. Landing page, auth (signup/login), dashboard shell, pricing page exist. Core features (Gmail scanning, LLM negotiation, cancellation flow) are not yet built.
+**Current status:** Scaffolded + deployed. Landing page, auth (signup/login), dashboard shell, pricing page exist and are live. Core features (Gmail scanning, LLM negotiation, cancellation flow) are not yet built.
 
 ## Key Decisions Already Made
 
@@ -14,7 +14,21 @@ SubscriptionGuard is an AI subscription manager that autonomously detects, negot
 - **Email (outbound):** Resend
 - **Payments:** Stripe (free/pro tier)
 - **Background jobs:** Inngest (for periodic inbox scanning)
-- **Deployment:** Not yet deployed
+
+## Live Deployment
+
+**URL:** https://subscriptionguard-production.up.railway.app
+
+| Field | Value |
+|---|---|
+| Project ID | `d4b5b4f1-68c0-422b-a76d-b42d4bb384a2` |
+| Service ID | `2a78941e-ad97-4c9b-8d9e-8a644f8bb362` |
+| Environment | production |
+| Region | sfo |
+| Status | ✅ Online |
+| Last deployed | 2026-12-26 13:51 IST |
+
+> **⚠️ Env vars not yet configured** on Railway — Supabase, OpenAI, Stripe, Gmail OAuth, Resend all need to be added. Only `PORT` and Railway defaults are set. Add them via `railway variables set KEY=value`.
 
 ## File Structure
 

@@ -135,6 +135,80 @@ User connects Gmail (OAuth)
    User clicks "Cancel" → AI navigates to cancellation page
 ```
 
+## Railway Deployment
+
+SubscriptionGuard is deployed on Railway.
+
+### Live URL
+
+**https://subscriptionguard-production.up.railway.app**
+
+### Railway Project Details
+
+| Field | Value |
+|---|---|
+| **Project name** | subscriptionguard |
+| **Project ID** | `d4b5b4f1-68c0-422b-a76d-b42d4bb384a2` |
+| **Environment** | production |
+| **Environment ID** | `55b1719e-a76f-4ddc-af2c-f64ef914249d` |
+| **Region** | sfo (San Francisco) |
+| **Status** | ✅ Online |
+| **Replicas** | 1 running, 0 crashed |
+
+### Service Details
+
+| Field | Value |
+|---|---|
+| **Service name** | subscriptionguard |
+| **Service ID** | `2a78941e-ad97-4c9b-8d9e-8a644f8bb362` |
+| **Latest deployment ID** | `322a92d4-d1b0-4f53-b035-0987eb59191d` |
+| **Deployment status** | ✅ SUCCESS |
+| **Last deployed** | 2026-12-26 13:51:17 IST |
+| **Public domain** | `subscriptionguard-production.up.railway.app` |
+| **Internal domain** | `subscriptionguard.railway.internal` |
+| **Port** | 3000 |
+| **Build system** | Nixpacks (auto-detected from package.json) |
+| **Start command** | `next start` (from package.json scripts) |
+
+### Environment Variables on Railway
+
+Currently set:
+
+| Variable | Value |
+|---|---|
+| `PORT` | 3000 |
+| `RAILWAY_*` | Auto-injected by Railway |
+
+> **⚠️ Action required:** Supabase, OpenAI, Stripe, Gmail OAuth, and Resend env vars are **not yet configured**. Add them in the Railway dashboard:
+> ```bash
+> railway variables set NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+> railway variables set NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+> railway variables set SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+> railway variables set OPENAI_API_KEY=sk-...
+> # ... etc
+> ```
+
+### How to Deploy Updates
+
+```bash
+# 1. Make changes locally, then push to GitHub
+git add -A && git commit -m "your change" && git push
+
+# 2. Railway auto-deploys from main branch
+#    Watch: railway logs
+```
+
+### Common Commands
+
+```bash
+railway logs        # Tail live logs
+railway open        # Open in browser
+railway shell       # SSH into container
+railway redeploy    # Force redeploy
+railway variables   # List all env vars
+railway variables set KEY=value  # Set env var
+```
+
 ## Tech Stack
 
 | Layer | Choice |
@@ -148,7 +222,7 @@ User connects Gmail (OAuth)
 | Payments | Stripe |
 | Background jobs | Inngest |
 | Monitoring | Sentry |
-| Hosting | Vercel + Supabase |
+| Hosting | Railway + Supabase |
 
 ## Key Features
 
@@ -167,13 +241,72 @@ User connects Gmail (OAuth)
 - Guided flow walks user through cancellation steps
 - Tracks cancellation status
 
-## Deployment
+## Railway Deployment
 
-Not yet deployed. To deploy:
-1. Set up Supabase project + run migrations
-2. Configure Gmail OAuth credentials
-3. Connect Stripe for billing
-4. Deploy to Vercel
+SubscriptionGuard is deployed on Railway.
+
+### Live URL
+
+**https://subscriptionguard-production.up.railway.app**
+
+### Railway Project Details
+
+| Field | Value |
+|---|---|
+| **Project name** | subscriptionguard |
+| **Project ID** | `d4b5b4f1-68c0-422b-a76d-b42d4bb384a2` |
+| **Environment** | production |
+| **Environment ID** | `55b1719e-a76f-4ddc-af2c-f64ef914249d` |
+| **Region** | sfo (San Francisco) |
+| **Status** | ✅ Online |
+| **Replicas** | 1 running, 0 crashed |
+
+### Service Details
+
+| Field | Value |
+|---|---|
+| **Service name** | subscriptionguard |
+| **Service ID** | `2a78941e-ad97-4c9b-8d9e-8a644f8bb362` |
+| **Latest deployment ID** | `322a92d4-d1b0-4f53-b035-0987eb59191d` |
+| **Deployment status** | ✅ SUCCESS |
+| **Last deployed** | 2026-12-26 13:51:17 IST |
+| **Public domain** | `subscriptionguard-production.up.railway.app` |
+| **Internal domain** | `subscriptionguard.railway.internal` |
+| **Port** | 3000 |
+| **Build system** | Nixpacks (auto-detected from package.json) |
+| **Start command** | `next start` |
+
+### Environment Variables on Railway
+
+Currently set:
+
+| Variable | Value |
+|---|---|
+| `PORT` | 3000 |
+| `RAILWAY_*` | Auto-injected by Railway |
+
+> **⚠️ Action required:** Supabase, OpenAI, Stripe, Gmail OAuth, and Resend env vars are **not yet configured**. Add them via:
+> ```bash
+> railway variables set NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+> railway variables set NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+> railway variables set SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+> railway variables set OPENAI_API_KEY=sk-...
+> railway variables set GOOGLE_CLIENT_ID=...
+> railway variables set GOOGLE_CLIENT_SECRET=...
+> railway variables set RESEND_API_KEY=re_...
+> railway variables set STRIPE_SECRET_KEY=sk_...
+> ```
+
+### Common Commands
+
+```bash
+railway logs          # Tail live logs
+railway open          # Open in browser
+railway shell         # SSH into container
+railway redeploy      # Force redeploy
+railway variables     # List all env vars
+railway variables set KEY=value  # Set env var
+```
 
 ## Product Hunt Strategy
 
